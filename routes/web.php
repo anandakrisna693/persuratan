@@ -13,25 +13,32 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Maatwebsite\Excel\Facades\Excel;
 
-// Halaman Awal
+// ==========================================
+// HALAMAN AWAL
+// ==========================================
+
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Dashboard
+// ==========================================
+// DASHBOARD
+// ==========================================
+
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-/*
-|--------------------------------------------------------------------------
-| Route Pengguna yang Sudah Login
-|--------------------------------------------------------------------------
-*/
+// ==========================================
+// ROUTE PENGGUNA YANG SUDAH LOGIN
+// ==========================================
 
 Route::middleware('auth')->group(function () {
 
-    // Profile
+    // --------------------------------------
+    // PROFILE
+    // --------------------------------------
+
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -41,7 +48,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // Kirim Surat
+    // --------------------------------------
+    // KIRIM SURAT
+    // --------------------------------------
+
     Route::get('/kirim-email', [KirimEmailController::class, 'create'])
         ->name('kirim-email.create');
 
@@ -49,21 +59,59 @@ Route::middleware('auth')->group(function () {
         ->middleware('throttle:10,1')
         ->name('kirim-email.store');
 
-    // Riwayat Surat
-    Route::get('/kirim-email/riwayat', [KirimEmailController::class, 'index'])
-        ->name('kirim-email.index');
+    // --------------------------------------
+    // RIWAYAT SURAT TERKIRIM
+    // --------------------------------------
+
+    Route::prefix('riwayat-surat')
+        ->name('riwayat-surat.')
+        ->controller(KirimEmailController::class)
+        ->group(function () {
+
+            Route::get('/terkirim', 'terkirim')
+                ->name('terkirim');
+
+            Route::get('/terkirim/{surat}', 'detailTerkirim')
+                ->name('detail-terkirim');
+
+            // ----------------------------------
+            // RIWAYAT SURAT MASUK
+            // ----------------------------------
+
+            Route::get('/masuk', 'masuk')
+                ->name('masuk');
+
+            Route::get('/masuk/{surat}', 'detailMasuk')
+                ->name('detail-masuk');
+        });
+
+    // --------------------------------------
+    // ROUTE LAMA RIWAYAT
+    // --------------------------------------
+
+    Route::redirect(
+        '/kirim-email/riwayat',
+        '/riwayat-surat/terkirim'
+    )->name('kirim-email.index');
 
     Route::get('/kirim-email/riwayat/{surat}', [KirimEmailController::class, 'detailRiwayat'])
         ->name('kirim-email.detail');
 
-    // Tracking Email
+    // --------------------------------------
+    // TRACKING EMAIL
+    // --------------------------------------
+
     Route::get('/email/tracking/{token}', [KirimEmailController::class, 'tracking'])
         ->name('email.tracking');
 
     Route::get('/email/buka/{token}', [KirimEmailController::class, 'bukaSurat'])
         ->name('email.buka');
 
-    // Persetujuan Surat (Khusus Pegawai)
+    // --------------------------------------
+    // PERSETUJUAN SURAT
+    // KHUSUS PEGAWAI
+    // --------------------------------------
+
     Route::prefix('persetujuan-surat')
         ->name('persetujuan-surat.')
         ->controller(PersetujuanSuratController::class)
@@ -84,15 +132,31 @@ Route::middleware('auth')->group(function () {
 
 });
 
-/*
-|--------------------------------------------------------------------------
-| Route Khusus Admin
-|--------------------------------------------------------------------------
-*/
+// ==========================================
+// ROUTE KHUSUS ADMIN
+// ==========================================
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
-    // ==================== MAHASISWA ====================
+    // --------------------------------------
+    // MONITORING SELURUH SURAT
+    // --------------------------------------
+
+    Route::prefix('monitoring-surat')
+        ->name('monitoring-surat.')
+        ->controller(KirimEmailController::class)
+        ->group(function () {
+
+            Route::get('/', 'monitoring')
+                ->name('index');
+
+            Route::get('/{surat}', 'detailMonitoring')
+                ->name('detail');
+        });
+
+    // --------------------------------------
+    // MAHASISWA
+    // --------------------------------------
 
     Route::get('/mhs', [MahasiswaController::class, 'index'])
         ->name('mahasiswa.index');
@@ -122,7 +186,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         );
     })->name('mahasiswa.export');
 
-    // ==================== JABATAN ====================
+    // --------------------------------------
+    // JABATAN
+    // --------------------------------------
 
     Route::get('/jabatan', [JabatanController::class, 'index'])
         ->name('jabatan.index');
@@ -142,7 +208,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/jabatan/{id}', [JabatanController::class, 'destroy'])
         ->name('jabatan.destroy');
 
-    // ==================== PEGAWAI ====================
+    // --------------------------------------
+    // PEGAWAI
+    // --------------------------------------
 
     Route::get('/pegawai', [PegawaiController::class, 'index'])
         ->name('pegawai.index');
@@ -162,7 +230,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])
         ->name('pegawai.destroy');
 
-    // ==================== MANAJEMEN AKUN ====================
+    // --------------------------------------
+    // MANAJEMEN AKUN
+    // --------------------------------------
 
     Route::get('/manajemen-akun', [ManajemenAkunController::class, 'index'])
         ->name('manajemen-akun.index');
@@ -174,5 +244,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->name('manajemen-akun.update');
 
 });
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
 
 require __DIR__.'/auth.php';

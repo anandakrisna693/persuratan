@@ -6,19 +6,10 @@
 
     <style>
         /* HEADER */
-        .jabatan-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
         .jabatan-title {
             color: #243f6b;
             font-size: 23px;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 6px;
         }
 
@@ -28,21 +19,27 @@
             margin-bottom: 0;
         }
 
-        /* TOMBOL */
+        .jabatan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        /* TOMBOL TAMBAH */
         .btn-akademik {
+            background: #243f6b;
+            border: 1px solid #243f6b;
+            color: white;
             border-radius: 7px;
             padding: 10px 15px;
             font-size: 14px;
             font-weight: 600;
         }
 
-        .btn-add {
-            background: #243f6b;
-            border-color: #243f6b;
-            color: white;
-        }
-
-        .btn-add:hover {
+        .btn-akademik:hover {
             background: #345b91;
             border-color: #345b91;
             color: white;
@@ -51,57 +48,33 @@
         /* TABEL */
         .jabatan-table {
             margin-bottom: 0;
-            font-size: 14px;
+            font-size: 15px;
         }
 
-        /* HEADER TABEL */
         .jabatan-table thead th {
-            background-color: #edf3fa !important;
-            color: #243f6b !important;
+            background: #edf3fa;
+            color: #243f6b;
             font-size: 15px;
             font-weight: 600;
-            padding: 15px;
+            padding: 15px 12px;
             border-bottom: 2px solid #dce5f0;
             white-space: nowrap;
         }
 
         .jabatan-table tbody td {
-            padding: 15px;
             color: #64748b !important;
             font-size: 15px;
             font-weight: 400 !important;
-        }
-
-        /* Hilangkan bold pada isi tabel */
-        .jabatan-table tbody td strong,
-        .jabatan-table tbody td b,
-        .jabatan-table tbody td .fw-semibold,
-        .jabatan-table tbody td .fw-bold,
-        .jabatan-table tbody td.nama-jabatan {
-            font-weight: 400 !important;
+            padding: 15px 12px;
+            vertical-align: middle;
+            border-color: #edf0f5;
         }
 
         .jabatan-table tbody tr:hover {
             background: #f7f9fc;
         }
 
-        .jabatan-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* NOMOR */
-        .nomor-jabatan {
-            color: #8492a6;
-            font-weight: 600;
-        }
-
-        /* NAMA JABATAN */
-        .nama-jabatan {
-            color: #334155;
-            font-weight: 600;
-        }
-
-        /* AKSI */
+        /* TOMBOL AKSI */
         .btn-aksi {
             width: 32px;
             height: 32px;
@@ -143,19 +116,17 @@
             <div>
                 <h4 class="jabatan-title">
                     <i class="bi bi-person-badge-fill me-2"></i>
-                    Data Jabatan
+                    Tabel Halaman Jabatan
                 </h4>
 
                 <p class="jabatan-description">
-                    Informasi dan pengelolaan jabatan pegawai.
+                    Tabel Informasi dan pengelolaan jabatan pegawai.
                 </p>
             </div>
 
-            <a href="{{ route('jabatan.create') }}" class="btn btn-akademik btn-add">
-
+            <a href="{{ route('jabatan.create') }}" class="btn btn-akademik">
                 <i class="bi bi-plus-lg me-1"></i>
                 Tambah Jabatan
-
             </a>
 
         </div>
@@ -178,13 +149,9 @@
                     @forelse ($jabatan as $data)
                         <tr>
 
-                            <td class="nomor-jabatan">
-                                {{ $loop->iteration }}
-                            </td>
+                            <td>{{ $loop->iteration }}</td>
 
-                            <td class="nama-jabatan">
-                                {{ $data->nama_jabatan }}
-                            </td>
+                            <td>{{ $data->nama_jabatan }}</td>
 
                             <td class="text-center">
 

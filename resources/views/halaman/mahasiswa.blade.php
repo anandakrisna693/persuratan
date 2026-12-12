@@ -17,10 +17,15 @@
 
         .mahasiswa-title {
             font-size: 23px;
+            font-weight: 600;
+            color: #243f6b;
+            margin-bottom: 6px;
         }
 
         .mahasiswa-description {
             font-size: 14px;
+            color: #8492a6;
+            margin-bottom: 0;
         }
 
         /* TOMBOL */
@@ -72,19 +77,19 @@
 
 
         /* .content-card .table {
-                    font-size: 15px;
-                }
+                                    font-size: 15px;
+                                }
 
-                .content-card .table thead th {
-                    font-size: 15px;
-                    font-weight: 600;
-                    padding: 15px 12px;
-                }
+                                .content-card .table thead th {
+                                    font-size: 15px;
+                                    font-weight: 600;
+                                    padding: 15px 12px;
+                                }
 
-                .content-card .table tbody td {
-                    font-size: 15px;
-                    padding: 15px 12px;
-                } */
+                                .content-card .table tbody td {
+                                    font-size: 15px;
+                                    padding: 15px 12px;
+                                } */
 
         /* Menyamakan warna seluruh teks tabel */
         .table tbody td {
@@ -212,7 +217,7 @@
             <div>
                 <h4 class="mahasiswa-title">
                     <i class="bi bi-people-fill me-2"></i>
-                    Data Mahasiswa
+                    Tabel Data Mahasiswa
                 </h4>
 
                 <p class="mahasiswa-description">

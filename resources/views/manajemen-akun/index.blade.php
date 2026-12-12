@@ -17,29 +17,38 @@
 
         .akun-title {
             font-size: 23px;
+            font-weight: 600;
+            color: #243f6b;
+            margin-bottom: 6px;
         }
 
         .akun-description {
             font-size: 14px;
+            color: #8492a6;
+            margin-bottom: 0;
         }
 
         /* TABEL */
         .akun-table {
-            font-size: 14px;
+            font-size: 15px;
+            margin-bottom: 0;
         }
 
         .akun-table thead th {
             background: #edf3fa;
             color: #243f6b;
-            font-weight: 700;
-            padding: 14px 12px;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 15px 12px;
             border-bottom: 2px solid #dce5f0;
             white-space: nowrap;
         }
 
         .akun-table tbody td {
-            padding: 13px 12px;
-            color: #475569;
+            color: #64748b;
+            font-size: 15px;
+            font-weight: 400;
+            padding: 15px 12px;
             vertical-align: middle;
             border-color: #edf0f5;
         }
@@ -52,31 +61,13 @@
             border-bottom: none;
         }
 
-        /* Menyamakan warna seluruh teks tabel */
-        .table thead th {
-            color: #243f6b !important;
-            font-weight: 600;
-        }
-
-        .table tbody td {
-            color: #64748b !important;
-            font-weight: 400 !important;
-            font-size: 15px;
-        }
-
-        .table tbody td strong,
-        .table tbody td b,
-        .table tbody td .fw-semibold,
-        .table tbody td .fw-bold {
-            font-weight: 400 !important;
-        }
-
         /* BADGE ROLE */
         .badge-role {
             background: #edf3fa;
-            color: #345b91 !important;
+            color: #345b91;
+            font-size: 13px;
             font-weight: 600;
-            padding: 6px 9px;
+            padding: 6px 10px;
             border-radius: 5px;
             display: inline-block;
         }
@@ -90,6 +81,7 @@
             justify-content: center;
             border-radius: 6px;
             padding: 0;
+            transition: .2s ease;
         }
 
         .aksi-edit {
@@ -103,14 +95,17 @@
             color: white;
         }
 
+        /* AKUN SENDIRI */
         .akun-sendiri {
             font-size: 12px;
-            color: #8995a5 !important;
+            color: #8995a5;
             background: #f1f3f5;
             padding: 6px 9px;
             border-radius: 5px;
+            white-space: nowrap;
         }
 
+        /* RESPONSIVE */
         @media (max-width: 768px) {
             .akun-header {
                 align-items: flex-start;
@@ -139,7 +134,7 @@
             </div>
         @endif
 
-        {{-- HEADER --}}
+        {{-- HEADER
         <div class="akun-header">
 
             <div>
@@ -153,7 +148,7 @@
                 </p>
             </div>
 
-        </div>
+        </div> --}}
 
         {{-- TABEL AKUN --}}
         <div class="table-responsive">
@@ -185,11 +180,11 @@
 
                         <tr>
 
-                            <td class="text-secondary">
+                            <td>
                                 {{ $akuns->firstItem() + $loop->index }}
                             </td>
 
-                            <td class="fw-semibold text-dark">
+                            <td>
                                 {{ $akun->name }}
                             </td>
 
@@ -248,7 +243,7 @@
 
         {{-- PAGINATION --}}
         <div class="mt-3">
-            {{ $akuns->links() }}
+            {{ $akuns->links('pagination::bootstrap-5') }}
         </div>
 
     </div>

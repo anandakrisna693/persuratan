@@ -386,7 +386,7 @@
                     </small>
 
                     <div>
-                        {{ $surats->links() }}
+                        {{ $surats->links('pagination::bootstrap-5') }}
                     </div>
 
                 </div>

@@ -5,13 +5,13 @@
 @section('content')
     <div class="content-card">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        {{-- <div class="d-flex justify-content-between align-items-center mb-4">
             <h4 class="mb-0">Edit Pegawai</h4>
 
             <a href="{{ route('pegawai.index') }}" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
-        </div>
+        </div> --}}
 
         <form action="{{ route('pegawai.update', $pegawai->id) }}" method="POST">
             @csrf

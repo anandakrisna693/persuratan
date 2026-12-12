@@ -123,7 +123,7 @@
             <div>
                 <h4 class="pegawai-title">
                     <i class="bi bi-person-lines-fill me-2"></i>
-                    Data Pegawai
+                    Tabel Data Pegawai
                 </h4>
 
                 <p class="pegawai-description">

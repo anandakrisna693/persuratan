@@ -140,16 +140,16 @@
         }
 
         .page-heading {
-            font-size: 18px;
+            font-size: 22px;
             font-weight: 700;
             color: #243f6b;
             margin: 0;
         }
 
         .breadcrumb-text {
-            font-size: 12px;
+            font-size: 13px;
             color: #94a3b8;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
         .btn-sidebar {

@@ -19,7 +19,7 @@
             @endif
 
             <div class="mb-3">
-                <h4>Tambah Mahasiswa</h4>
+                {{-- <h4>Tambah Mahasiswa</h4> --}}
             </div>
 
             <div class="mb-3">

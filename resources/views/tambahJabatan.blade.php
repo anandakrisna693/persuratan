@@ -5,12 +5,13 @@
 @section('content')
     <div class="content-card">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="mb-0">Tambah Jabatan</h4>
+        <div class="d-flex justify-content-end mb-3">
 
-            <a href="{{ route('jabatan.index') }}" class="btn btn-secondary">
+            {{-- <h4 class="mb-0">Tambah Jabatan</h4> --}}
+
+            {{-- <a href="{{ route('jabatan.index') }}" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Kembali
-            </a>
+            </a> --}}
         </div>
 
         <form action="{{ route('jabatan.store') }}" method="POST">

@@ -46,6 +46,94 @@ class KirimEmailController extends Controller
         return view('kirim-email.create', compact('users'));
     }
 
+    // Riwayat surat terkirim milik akun yang sedang login
+    public function terkirim(): View
+    {
+        $surats = Surat::with(['penerimas'])
+            ->withCount('penerimas')
+            ->where('pengirim_id', Auth::id())
+            ->latest()
+            ->paginate(10);
+
+        return view('riwayat-surat.terkirim', compact('surats'));
+    }
+
+    // Riwayat surat masuk untuk akun yang sedang login
+    public function masuk(): View
+    {
+        $suratPenerimas = SuratPenerima::with(['surat.pengirim'])
+            ->where('user_id', Auth::id())
+            ->latest()
+            ->paginate(10);
+
+        return view('riwayat-surat.masuk', compact('suratPenerimas'));
+    }
+
+    // Monitoring seluruh surat khusus Admin
+    public function monitoring(): View
+    {
+        abort_unless($this->isAdmin(), 403);
+
+        $surats = Surat::with(['pengirim', 'penerimas'])
+            ->withCount('penerimas')
+            ->latest()
+            ->paginate(10);
+
+        return view('monitoring-surat.index', compact('surats'));
+    }
+
+    // Detail surat yang dikirim oleh akun sendiri
+    public function detailTerkirim(Surat $surat): View
+    {
+        abort_unless(
+            (int) $surat->pengirim_id === (int) Auth::id(),
+            403
+        );
+
+        return $this->tampilkanDetail($surat);
+    }
+
+    // Detail surat yang diterima akun sendiri
+    public function detailMasuk(Surat $surat): View
+    {
+        $adalahPenerima = $surat->penerimas()
+            ->where('user_id', Auth::id())
+            ->exists();
+
+        abort_unless($adalahPenerima, 403);
+
+        return $this->tampilkanDetail($surat);
+    }
+
+    // Detail semua surat khusus Admin
+    public function detailMonitoring(Surat $surat): View
+    {
+        abort_unless($this->isAdmin(), 403);
+
+        return $this->tampilkanDetail($surat, 'monitoring-surat.detail');
+    }
+
+    // Mengambil data lengkap untuk halaman detail
+    // Mengambil data lengkap untuk halaman detail
+    private function tampilkanDetail(
+        Surat $surat,
+        string $view = 'kirim-email.detail'
+    ): View {
+        $surat->load(['pengirim', 'penerimas']);
+
+        $lampirans = DB::table('surat_lampirans')
+            ->where('surat_id', $surat->id)
+            ->get();
+
+        return view($view, compact('surat', 'lampirans'));
+    }
+
+    // Memeriksa apakah akun yang login adalah Admin
+    private function isAdmin(): bool
+    {
+        return Auth::user()->role?->value === 'admin';
+    }
+
     /**
      * Send the email immediately through the configured mailer.
      */
@@ -176,14 +264,17 @@ class KirimEmailController extends Controller
 
     public function detailRiwayat(Surat $surat): View
     {
-        Gate::authorize('kirimEmail');
+        $adalahPengirim = (int) $surat->pengirim_id === (int) Auth::id();
 
-        $surat->load(['pengirim', 'penerimas']);
+        $adalahPenerima = $surat->penerimas()
+            ->where('user_id', Auth::id())
+            ->exists();
 
-        $lampirans = DB::table('surat_lampirans')
-            ->where('surat_id', $surat->id)
-            ->get();
+        abort_unless(
+            $this->isAdmin() || $adalahPengirim || $adalahPenerima,
+            403
+        );
 
-        return view('kirim-email.detail', compact('surat', 'lampirans'));
+        return $this->tampilkanDetail($surat);
     }
 }

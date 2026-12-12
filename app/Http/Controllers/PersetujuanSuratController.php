@@ -6,6 +6,7 @@ use App\Mail\EmailLangsungMail;
 use App\Models\Surat;
 use App\Role;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -58,7 +59,19 @@ class PersetujuanSuratController extends Controller
         // Mengambil lampiran surat
         $lampiran = DB::table('surat_lampirans')
             ->where('surat_id', $surat->id)
-            ->get();
+            ->get()
+            ->map(function ($file) {
+                $path = storage_path('app/public/'.$file->path_file);
+
+                return new UploadedFile(
+                    $path,
+                    $file->nama_file,
+                    $file->mime_type,
+                    null,
+                    true
+                );
+            })
+            ->toArray();
 
         try {
             // Mengirim email kepada seluruh penerima
@@ -68,13 +81,7 @@ class PersetujuanSuratController extends Controller
                     pesan: $surat->isi_surat,
                     namaPengirim: $surat->pengirim->name,
                     emailPengirim: $surat->pengirim->email,
-                    lampiran: $lampiran->map(function ($file) {
-                        return [
-                            'path_file' => $file->path_file,
-                            'nama_file' => $file->nama_file,
-                            'mime_type' => $file->mime_type,
-                        ];
-                    })->toArray(),
+                    lampiran: $lampiran,
                 ));
 
             // Memperbarui status surat setelah email berhasil dikirim

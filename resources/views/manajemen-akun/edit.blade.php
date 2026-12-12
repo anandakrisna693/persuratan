@@ -6,15 +6,15 @@
 
     <div class="content-card">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
+        <div class="d-flex justify-content-end mb-3">
+            {{-- <div>
                 <h4 class="mb-1">Edit Role Akun</h4>
                 <p class="text-muted mb-0">Ubah hak akses pengguna.</p>
-            </div>
+            </div> --}}
 
-            <a href="{{ route('manajemen-akun.index') }}" class="btn btn-secondary">
+            {{-- <a href="{{ route('manajemen-akun.index') }}" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Kembali
-            </a>
+            </a> --}}
         </div>
 
         @if ($errors->any())

@@ -28,8 +28,8 @@
             {{ match (Auth::user()->role) {
                 \App\Role::Admin => 'Administrator',
                 \App\Role::Mahasiswa => 'Mahasiswa',
+                \App\Role::Pegawai => 'Pegawai Persuratan',
                 \App\Role::Dosen => 'Dosen',
-                default => 'Petugas Persuratan',
             } }}
         </small>
 
@@ -109,21 +109,41 @@
 
             <!-- Kirim Surat -->
             <a href="{{ route('kirim-email.create') }}"
-                class="nav-link {{ request()->routeIs('kirim-email.create', 'kirim-email.store') ? 'active' : '' }}">
+                class="nav-link {{ request()->routeIs('kirim-email.create') ? 'active' : '' }}">
 
                 <i class="bi bi-send-fill"></i>
                 <span>Kirim Surat</span>
 
             </a>
 
-            <!-- Riwayat Surat -->
-            <a href="{{ route('kirim-email.index') }}"
-                class="nav-link {{ request()->routeIs('kirim-email.index') ? 'active' : '' }}">
+            @if (Auth::user()->role === \App\Role::Admin)
+                <!-- Monitoring Surat -->
+                <a href="{{ route('monitoring-surat.index') }}"
+                    class="nav-link {{ request()->routeIs('monitoring-surat.*') ? 'active' : '' }}">
 
-                <i class="bi bi-clock-history"></i>
-                <span>Riwayat Surat</span>
+                    <i class="bi bi-clipboard-data"></i>
+                    <span>Monitoring Surat</span>
 
-            </a>
+                </a>
+            @else
+                <!-- Surat Terkirim -->
+                <a href="{{ route('riwayat-surat.terkirim') }}"
+                    class="nav-link {{ request()->routeIs('riwayat-surat.terkirim', 'riwayat-surat.detail-terkirim') ? 'active' : '' }}">
+
+                    <i class="bi bi-send"></i>
+                    <span>Surat Terkirim</span>
+
+                </a>
+
+                <!-- Surat Masuk -->
+                {{-- <a href="{{ route('riwayat-surat.masuk') }}"
+                    class="nav-link {{ request()->routeIs('riwayat-surat.masuk', 'riwayat-surat.detail-masuk') ? 'active' : '' }}">
+
+                    <i class="bi bi-inbox"></i>
+                    <span>Surat Masuk</span>
+
+                </a> --}}
+            @endif
 
         </nav>
     @endif
